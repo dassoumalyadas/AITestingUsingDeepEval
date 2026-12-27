@@ -9,6 +9,7 @@ from deepeval.test_case import ToolCall
 from deepeval.tracing import observe, update_current_trace
 
 from agent_instrumented import support_agent as _support_agent
+from config import GEMINI_MODEL
 
 # We need to create instance of Evals iterator class and pass the test cases/Goldens
 dataset = EvaluationDataset(
@@ -39,7 +40,7 @@ def support_agent(user_input: str) -> str:
     return _support_agent(user_input)
 
 
-gemini_judge = GeminiModel(model="gemini-3.5-flash-lite")
+gemini_judge = GeminiModel(model=GEMINI_MODEL)
 
 # This is the Task completion metric.
 task_completion = TaskCompletionMetric(

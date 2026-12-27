@@ -1,6 +1,8 @@
 # Assertion - Judge LLm will check the expected output -> Expected output.
 import sys, os
+
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 
 from deepeval import dataset, metrics
 from deepeval.contextvars import get_current_golden
@@ -30,7 +32,7 @@ GEval(
         "Determine whether the actual output conveys the same factual information "
         "as the expected output. Minor wording differences are acceptable; "
         "missing or wrong facts are not."),
-    model="gemini-3.5-flash-lite",
+    model=GEMINI_MODEL,
     threshold=0.8,
     evaluation_params=[
         SingleTurnParams.INPUT,

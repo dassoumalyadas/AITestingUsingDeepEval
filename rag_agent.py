@@ -20,6 +20,8 @@ What's new vs agent_instrumented.py:
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from dotenv import load_dotenv
 
+from config import GEMINI_MODEL
+
 load_dotenv()
 
 from langchain_core.tools import tool
@@ -102,7 +104,7 @@ def search_policies(query: str) -> str:
 # ---------------------------------------------------------------------------
 # Agent
 # ---------------------------------------------------------------------------
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
+llm = ChatGoogleGenerativeAI(model=GEMINI_MODEL, temperature=0)
 
 agent = create_agent(
     model=llm,

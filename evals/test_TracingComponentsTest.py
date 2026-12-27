@@ -1,6 +1,7 @@
 import sys, os
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 
 from deepeval.contextvars import get_current_golden
 from deepeval.dataset import EvaluationDataset, Golden
@@ -27,7 +28,7 @@ def support_agent(user_input: str) -> str:
 
 
 
-gemini_judge = GeminiModel(model="gemini-3.5-flash-lite")
+gemini_judge = GeminiModel(model=GEMINI_MODEL)
 task_completion = TaskCompletionMetric(threshold=0.7, model=gemini_judge)
 
 tool_correctness = ToolCorrectnessMetric(model=gemini_judge)

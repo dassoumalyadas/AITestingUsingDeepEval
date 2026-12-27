@@ -15,6 +15,8 @@ It uses Gemini to decide which tool to call and to compose the answer.
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
+from config import GEMINI_MODEL
+
 load_dotenv()
 from langchain_core.tools import tool
 from langchain.agents import create_agent
@@ -60,7 +62,7 @@ def get_refund_policy(category: str) -> str:
 # ---------------------------------------------------------------------------
 # The agent — a LangGraph ReAct agent powered by Gemini.
 # ---------------------------------------------------------------------------
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
+llm = ChatGoogleGenerativeAI(model=GEMINI_MODEL, temperature=0)
 
 agent = create_agent(
     model=llm,

@@ -1,6 +1,7 @@
 import sys, os
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 
 from deepeval.evaluate import evaluate
 from deepeval.metrics import TurnRelevancyMetric, KnowledgeRetentionMetric, ConversationCompletenessMetric
@@ -23,7 +24,7 @@ for user_msg in [
        turns.append(Turn(role="user",content=user_msg))
        turns.append(Turn(role="assistant",content=reply))
 
-gemini_judge = GeminiModel(model="gemini-3.5-flash-lite")
+gemini_judge = GeminiModel(model=GEMINI_MODEL)
 turnRelevancyMetric = TurnRelevancyMetric(threshold=0.5, model=gemini_judge)
 retentionMetric = KnowledgeRetentionMetric(threshold=0.5, model=gemini_judge)
 completnessMetric = ConversationCompletenessMetric(threshold=0.5, model=gemini_judge)

@@ -1,6 +1,7 @@
 import sys, os
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 
 from deepeval.evaluate import evaluate
 from deepeval.metrics import GEval, ConversationalGEval
@@ -28,7 +29,7 @@ correctness = ConversationalGEval(
          "Did the chatbot fully resolve the customer's issue? "
       "It should use tools when needed and provide accurate answers."
     ),
-    model=GeminiModel(model="gemini-3.5-flash-lite"),
+    model=GeminiModel(model=GEMINI_MODEL),
     threshold=0.80,
     evaluation_params=[
         MultiTurnParams.ROLE,

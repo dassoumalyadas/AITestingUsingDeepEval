@@ -1,6 +1,8 @@
 import sys
 import os
+
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 
 
 
@@ -19,7 +21,7 @@ def support_agent(user_input: str) -> str:
     return _support_agent( user_input )
 
 
-gemini_judge = GeminiModel(model="gemini-3.5-flash-lite")
+gemini_judge = GeminiModel(model=GEMINI_MODEL)
 synthesizer = Synthesizer(model=gemini_judge)
 
 goldens = synthesizer.generate_goldens_from_docs(

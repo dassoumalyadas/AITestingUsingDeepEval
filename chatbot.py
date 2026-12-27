@@ -28,6 +28,8 @@ How to run standalone:
 
 from dotenv import load_dotenv
 
+from config import GEMINI_MODEL
+
 load_dotenv()
 
 from google import genai
@@ -149,7 +151,7 @@ def chat(
 
     while True:
         response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
+            model=GEMINI_MODEL,
             contents=history,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,

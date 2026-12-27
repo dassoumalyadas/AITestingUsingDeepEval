@@ -7,6 +7,7 @@ import os
 import sys
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 from deepeval.contextvars import get_current_golden
 from deepeval.dataset import Golden
 from deepeval.dataset import Golden, EvaluationDataset
@@ -43,7 +44,7 @@ dataset = EvaluationDataset(goldens = [
         ),
     ),])
 
-gemini_judge = GeminiModel(model="gemini-3.5-flash-lite")
+gemini_judge = GeminiModel(model=GEMINI_MODEL)
 
 precisionMetric = ContextualPrecisionMetric(
     threshold=0.7,

@@ -2,6 +2,7 @@
 import sys, os
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+from config import GEMINI_MODEL
 from deepeval.contextvars import get_current_golden
 from deepeval.dataset import EvaluationDataset, Golden
 from deepeval.evaluate.configs import AsyncConfig
@@ -29,7 +30,7 @@ correctness = GEval(
         "as the expected output. Minor wording differences are acceptable; "
         "missing or wrong facts are not."
     ),
-    model=GeminiModel(model="gemini-3.5-flash-lite"),
+    model=GeminiModel(model=GEMINI_MODEL),
     threshold=0.79,
     evaluation_params=[
         SingleTurnParams.INPUT,
