@@ -11,3 +11,5 @@ langchain-google-genai
 nest_asyncio
 langchain-mcp-adapters
 mcp
+deepteam
+sentry-sdk<3.0.0
